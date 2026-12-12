@@ -151,6 +151,13 @@ kis CPU-n percek) – érdemes éjszakára hagyni.
 
 ## 9. Nyelvváltó alkalmazás-item
 
+> 2026 decembere óta a nyelv APEX-munkamenetenként tárolódik
+> (`languageDerivedFrom: session`; a `set-language` alkalmazásfolyamat és a
+> 10. oldal az `apex_util.set_session_lang`-ot hívja). Az appban nincs
+> bejelentkezés, így egy tárolt felhasználói beállítás az `APEX_PUBLIC_ROUTER`
+> felhasználón keresztül minden látogatóra közös lenne. Az alábbi itemet a
+> nyelvhez már nem olvassa; csak a deploy-ellenőrzés miatt marad meg.
+
 APEX 26.2-n az item a `shared-components/app-items.apx` fájlból az importtal
 jön létre (a korábbi `app-items/FSP_LANGUAGE_PREFERENCE.apx` elhelyezést az
 importer figyelmen kívül hagyta). Az alábbi kézi lépés csak akkor kell, ha az

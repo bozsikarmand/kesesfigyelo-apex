@@ -156,6 +156,13 @@ takes minutes on the small CPU) – best left for the night.
 
 ## 9. Language switch application item
 
+> Since December 2026 the language is kept per APEX session
+> (`languageDerivedFrom: session`, the `set-language` application process and
+> page 10 call `apex_util.set_session_lang`). The app has no login, so a stored
+> user preference would be shared by every visitor through
+> `APEX_PUBLIC_ROUTER`. The item below is no longer read for the language; it
+> stays only so that the deploy check passes.
+
 On APEX 26.2 the item is created by the import from the
 `shared-components/app-items.apx` file (the importer ignored the earlier
 `app-items/FSP_LANGUAGE_PREFERENCE.apx` location). The manual step below is
