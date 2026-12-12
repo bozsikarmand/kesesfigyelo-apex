@@ -18,18 +18,15 @@ page 10 (
             plsqlCode:
                 ```plsql
                 begin
+                  -- only this visitor's APEX session changes (see the
+                  -- set-language application process); then straight back
+                  -- to the page the switch was made on, in the same session
                   if :P10_LANG in ('hu', 'en') then
-                    apex_util.set_preference(
-                      p_preference => 'FSP_LANGUAGE_PREFERENCE',
-                      p_value      => :P10_LANG,
-                      p_user       => :APP_USER);
+                    apex_util.set_session_lang(:P10_LANG);
                   end if;
-                  -- a derivalas munkamenet-INDITASKOR a felhasznaloi preferenciat
-                  -- olvassa (FLOW_PREFERENCE): csak azt allitjuk, es aztan a
-                  -- visszairanyitas UJ sessionnel (:0) tortenik - az uj session
-                  -- mar a preferencia szerinti nyelven indul (szintetikus
-                  -- teszttel bizonyitva); az item es set_session_lang nem eleg,
-                  -- mert a megszunt/meglevo session nem derival ujra
+                  apex_util.redirect_url(apex_page.get_url(
+                    p_page => case when regexp_like(:P10_RETURN, '^[0-9]{1,5}$')
+                                   then :P10_RETURN else '1' end));
                 end;
                 ```
         }

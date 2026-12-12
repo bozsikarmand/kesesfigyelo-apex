@@ -6695,14 +6695,14 @@ textMessage KFG_APP_NAME (
 
 textMessage KFG_POST_FEAT1 (
     message {
-        text: Bilingual UI (HU/EN) – all app text as APEX text messages, browser-language based
+        text: Bilingual UI (HU/EN) – all app text as APEX text messages; starts in the browser's language, switchable per visitor
         language: en
     }
 )
 
 textMessage KFG_POST_FEAT1 (
     message {
-        text: Kétnyelvű felület (HU/EN) – az app teljes szövege text message-ökben, a böngésző nyelve szerint
+        text: Kétnyelvű felület (HU/EN) – az app teljes szövege text message-ökben, a böngésző nyelvén indul, látogatónként átváltható
         language: hu
     }
 )

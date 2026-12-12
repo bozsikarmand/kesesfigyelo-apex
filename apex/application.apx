@@ -1,5 +1,46 @@
 app KESFIG (
     name: Késésfigyelő
+
+    appProcess set-language (
+        name: Set session language
+        type: executeCode
+        source {
+            plsqlCode:
+                ```plsql
+                declare
+                  l_al   varchar2(4000);
+                  l_hu   pls_integer;
+                  l_en   pls_integer;
+                  l_lang varchar2(2) := 'hu';
+                begin
+                  -- Public app: every visitor is the same APEX_PUBLIC_ROUTER user,
+                  -- so the language lives in the APEX session, never in a stored
+                  -- user preference. A new session takes hu or en, whichever comes
+                  -- first in the browser's Accept-Language (default hu); the
+                  -- switcher (page 10) changes only the current session.
+                  if apex_util.get_session_lang is null then
+                    l_al := lower(owa_util.get_cgi_env('HTTP_ACCEPT_LANGUAGE'));
+                    l_hu := nvl(regexp_instr(l_al, '(^|[ ,])hu'), 0);
+                    l_en := nvl(regexp_instr(l_al, '(^|[ ,])en'), 0);
+                    if l_en > 0 and (l_hu = 0 or l_en < l_hu) then
+                      l_lang := 'en';
+                    end if;
+                    apex_util.set_session_lang(l_lang);
+                    -- this page view already started in the primary language
+                    -- (hu): reload it once so English visitors see English at once
+                    if l_lang <> 'hu' and :APP_PAGE_ID <> 10
+                       and owa_util.get_cgi_env('REQUEST_METHOD') = 'GET' then
+                      apex_util.redirect_url(apex_page.get_url(p_page => :APP_PAGE_ID));
+                    end if;
+                  end if;
+                end;
+                ```
+        }
+        execution {
+            sequence: 5
+            point: beforeHeader
+        }
+    )
     logo {
         type: imageAndText
         imageUrl: #APP_FILES#icons/app-icon-32.png
@@ -50,7 +91,7 @@ app KESFIG (
     globalization {
         primaryLanguage: hu
         translationMethod: textMessages
-        languageDerivedFrom: appPreference
+        languageDerivedFrom: session
     }
     progressiveWebApp {
         installable: true
