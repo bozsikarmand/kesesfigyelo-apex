@@ -1,8 +1,8 @@
 **English** · [Magyar](README.hu.md)
 
-# Késésfigyelő – Budapest transit delay tracker (Oracle APEX)
+# Budapest Transit Delays (Oracle APEX)
 
-Késésfigyelő ("delay watcher") collects real-time data from Budapest public
+Budapest Transit Delays collects real-time data from Budapest public
 transport (BKK) every minute and shows which lines run late, when and where, and how much extra waiting that causes for passengers.
 
 **Everything runs inside the Oracle database:** collection (DBMS_SCHEDULER +
@@ -261,7 +261,7 @@ bug fixes are in separate commits):
   visitor's browser.
 - Language switch in the header: flag drop-down (HU/EN) that marks the active
   language and keeps the choice.
-- Brand name on the English UI: "Delay Monitor".
+- Brand name on the English UI: "Budapest Transit Delays".
 - Texts can be edited without code: App Builder → Text Messages.
 
 **AI assistant**

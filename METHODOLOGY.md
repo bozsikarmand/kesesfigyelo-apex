@@ -1,6 +1,6 @@
 **English** · [Magyar](METHODOLOGY.hu.md)
 
-# Methodology – Késésfigyelő
+# Methodology – Budapest Transit Delays
 
 This document explains **how and why I measure** reliability: the definitions
 of the metrics, the reasons for my decisions and the known limits. It is also

@@ -2128,7 +2128,7 @@ textMessage JARMU_ (
 
 textMessage KESESFIGYELO (
     message {
-        text: Delay Monitor
+        text: Budapest Transit Delays
         language: en
     }
 )
@@ -2142,7 +2142,7 @@ textMessage KESESFIGYELO (
 
 textMessage KESESFIGYELO_AI_ASSZISZTENS (
     message {
-        text: Delay Monitor AI assistant
+        text: Budapest Transit Delays AI assistant
         language: en
     }
 )
@@ -2156,7 +2156,7 @@ textMessage KESESFIGYELO_AI_ASSZISZTENS_1 (
 
 textMessage KESESFIGYELO_AI_ASSZISZTENS_1 (
     message {
-        text: Delay Monitor AI assistant
+        text: Budapest Transit Delays AI assistant
         language: en
     }
 )
@@ -6618,7 +6618,7 @@ textMessage KFG_LBL_LANGUAGE (
 textMessage SYSTEM_PROMPT (
     message {
         text: ```
-                        You are the AI assistant of the Késésfigyelő (Delay Monitor), a Budapest transit analytics system.
+                        You are the AI assistant of Budapest Transit Delays, a Budapest transit analytics system.
                         The system collects BKK GTFS-RT data every minute (12 selected lines: trams 1, 2, 4-6, 47, 51; buses 7, 8E, 105; trolleybuses 70, 72, 79).
 
                         Available data (kfg_agg_route_hour table, by line+day+hour):
@@ -6679,7 +6679,7 @@ textMessage SYSTEM_PROMPT (
 
 textMessage KFG_APP_NAME (
     message {
-        text: Delay Monitor
+        text: Budapest Transit Delays
         language: en
     }
 )
@@ -6709,14 +6709,14 @@ textMessage KFG_POST_FEAT1 (
 
 textMessage KFG_POST_FEAT1_NOTE (
     message {
-        text: 270+ messages, editable without code; brand becomes „Delay Monitor" in English
+        text: 270+ messages, editable without code; brand becomes „Budapest Transit Delays" in English
         language: en
     }
 )
 
 textMessage KFG_POST_FEAT1_NOTE (
     message {
-        text: 270+ üzenet, kód nélkül szerkeszthető; angolul a név „Delay Monitor"
+        text: 270+ üzenet, kód nélkül szerkeszthető; angolul a név „Budapest Transit Delays"
         language: hu
     }
 )
